@@ -1,0 +1,29 @@
+sdmVersion: "0.1"
+model:
+  id: minimal-retail-architecture
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels:
+    - id: sdm-core
+      version: "0.1"
+  scope:
+    description: Minimal retail system structure
+  elements:
+    - id: retail-system
+      type: sdm-core:SoftwareSystem
+      name: Retail System
+    - id: retail-app
+      type: sdm-core:Application
+      name: Retail Application
+    - id: product-module
+      type: sdm-core:Module
+      name: Product Module
+  relationships:
+    - id: r1
+      type: sdm-core:Composition
+      source: retail-system
+      target: retail-app
+    - id: r2
+      type: sdm-core:Composition
+      source: retail-app
+      target: product-module

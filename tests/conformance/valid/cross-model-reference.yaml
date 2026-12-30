@@ -1,0 +1,22 @@
+sdmVersion: "0.1"
+model:
+  id: retail-microservices-overview
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels: [{id: sdm-core, version: "0.1"}]
+  references:
+    models:
+      - modelId: inventory-service-design
+        version: {mode: pinned, value: "1.0"}
+      - modelId: payment-service-design
+        version: {mode: pinned, value: "1.0"}
+  scope: {description: Multi-system design overview; external models are referenced}
+  elements:
+    - {id: retail-platform, type: sdm-core:SoftwareSystem, name: Retail Platform}
+    - {id: checkout-interaction, type: sdm-core:Interaction, name: Checkout Interaction}
+  relationships:
+    - {id: r1, type: sdm-core:ParticipatesIn, source: retail-platform, target: checkout-interaction}
+    - id: r2
+      type: sdm-core:Uses
+      source: retail-platform
+      target: {modelId: inventory-service-design, elementId: inventory-api}
