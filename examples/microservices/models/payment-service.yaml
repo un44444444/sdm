@@ -1,0 +1,22 @@
+sdmVersion: "0.1"
+model:
+  id: payment-service-design
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels:
+    - id: sdm-core
+      version: "0.1"
+  scope:
+    description: Payment service model used by the cross-model reference example.
+  elements:
+    - id: payment-service
+      type: sdm-core:SoftwareSystem
+      name: Payment Service
+    - id: payment-api
+      type: sdm-core:Interface
+      name: Payment API
+  relationships:
+    - id: payment-exposes-api
+      type: sdm-core:Exposes
+      source: payment-service
+      target: payment-api

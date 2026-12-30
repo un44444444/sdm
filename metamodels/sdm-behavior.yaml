@@ -1,0 +1,11 @@
+id: sdm-behavior
+version: "0.1"
+kind: Extension
+status: working-draft
+description: Behavior modeling extension
+dependencies:
+  - id: sdm-core
+    version: "0.1"
+elementTypes: []
+relationshipTypes: []
+valueTypes: []

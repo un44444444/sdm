@@ -1,0 +1,24 @@
+sdmVersion: "0.1"
+model:
+  id: retail-enterprise-integration
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels: [{id: sdm-core, version: "0.1"}, {id: sdm-integration, version: "0.1"}]
+  references:
+    models:
+      - modelId: erp-system-design
+        version: {mode: pinned, value: "1.0"}
+      - modelId: warehouse-system-design
+        version: {mode: pinned, value: "1.0"}
+  scope: {description: Integration view connecting independently defined systems}
+  elements:
+    - {id: retail-system, type: sdm-core:SoftwareSystem, name: Retail Management System}
+    - {id: erp-system, type: sdm-core:SoftwareSystem, name: ERP System}
+    - {id: goods-receipt-interaction, type: sdm-core:Interaction, name: Goods Receipt Integration}
+  relationships:
+    - {id: r1, type: sdm-core:ParticipatesIn, source: retail-system, target: goods-receipt-interaction}
+    - {id: r2, type: sdm-core:ParticipatesIn, source: erp-system, target: goods-receipt-interaction}
+    - id: r3
+      type: sdm-core:Uses
+      source: retail-system
+      target: {modelId: erp-system-design, elementId: erp-interface}

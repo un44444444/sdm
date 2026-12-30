@@ -1,0 +1,22 @@
+sdmVersion: "0.1"
+model:
+  id: inventory-service-design
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels:
+    - id: sdm-core
+      version: "0.1"
+  scope:
+    description: Inventory service model used by the cross-model reference example.
+  elements:
+    - id: inventory-service
+      type: sdm-core:SoftwareSystem
+      name: Inventory Service
+    - id: inventory-api
+      type: sdm-core:Interface
+      name: Inventory API
+  relationships:
+    - id: inventory-exposes-api
+      type: sdm-core:Exposes
+      source: inventory-service
+      target: inventory-api

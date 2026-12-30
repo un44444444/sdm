@@ -1,0 +1,20 @@
+sdmVersion: "0.1"
+model:
+  id: retail-modular-monolith
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels: [{id: sdm-core, version: "0.1"}]
+  scope: {description: Illustrative modular monolith architecture}
+  elements:
+    - {id: retail-system, type: sdm-core:SoftwareSystem, name: Retail System}
+    - {id: retail-app, type: sdm-core:Application, name: Retail Application}
+    - {id: sales-module, type: sdm-core:Module, name: Sales Module}
+    - {id: inventory-module, type: sdm-core:Module, name: Inventory Module}
+    - {id: inventory-interface, type: sdm-core:Interface, name: Inventory Query Interface}
+  relationships:
+    - {id: r1, type: sdm-core:Composition, source: retail-system, target: retail-app}
+    - {id: r2, type: sdm-core:Composition, source: retail-app, target: sales-module}
+    - {id: r3, type: sdm-core:Composition, source: retail-app, target: inventory-module}
+    - {id: r4, type: sdm-core:Exposes, source: inventory-module, target: inventory-interface}
+    - {id: r5, type: sdm-core:Requires, source: sales-module, target: inventory-interface}
+    - {id: r6, type: sdm-core:Uses, source: sales-module, target: inventory-module}

@@ -1,0 +1,22 @@
+sdmVersion: "0.1"
+model:
+  id: erp-system-design
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels:
+    - id: sdm-core
+      version: "0.1"
+  scope:
+    description: ERP model referenced by the enterprise integration example.
+  elements:
+    - id: erp-system-root
+      type: sdm-core:SoftwareSystem
+      name: ERP System
+    - id: erp-interface
+      type: sdm-core:Interface
+      name: ERP Integration Interface
+  relationships:
+    - id: erp-exposes-interface
+      type: sdm-core:Exposes
+      source: erp-system-root
+      target: erp-interface

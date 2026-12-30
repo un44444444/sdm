@@ -1,0 +1,22 @@
+sdmVersion: "0.1"
+model:
+  id: warehouse-system-design
+  version: "1.0"
+  primaryType: sdm-core:SoftwareDesignModel
+  metamodels:
+    - id: sdm-core
+      version: "0.1"
+  scope:
+    description: Warehouse model referenced by the enterprise integration example.
+  elements:
+    - id: warehouse-system
+      type: sdm-core:SoftwareSystem
+      name: Warehouse System
+    - id: warehouse-interface
+      type: sdm-core:Interface
+      name: Warehouse Integration Interface
+  relationships:
+    - id: warehouse-exposes-interface
+      type: sdm-core:Exposes
+      source: warehouse-system
+      target: warehouse-interface

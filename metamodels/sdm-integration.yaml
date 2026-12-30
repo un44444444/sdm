@@ -1,0 +1,11 @@
+id: sdm-integration
+version: "0.1"
+kind: Extension
+status: working-draft
+description: Integration architecture extension
+dependencies:
+  - id: sdm-core
+    version: "0.1"
+elementTypes: []
+relationshipTypes: []
+valueTypes: []

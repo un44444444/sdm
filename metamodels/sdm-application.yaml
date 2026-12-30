@@ -1,0 +1,11 @@
+id: sdm-application
+version: "0.1"
+kind: Extension
+status: working-draft
+description: Application architecture extension
+dependencies:
+  - id: sdm-core
+    version: "0.1"
+elementTypes: []
+relationshipTypes: []
+valueTypes: []

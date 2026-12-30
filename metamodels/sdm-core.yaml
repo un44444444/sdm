@@ -1,0 +1,121 @@
+id: sdm-core
+version: "0.1"
+kind: Metamodel
+status: working-draft
+modelTypes:
+  - id: sdm-core:SoftwareDesignModel
+    description: Model describing intended software design knowledge.
+elementTypes:
+  - id: sdm-core:SoftwareSystem
+    description: Software entity with an identifiable boundary and intended capabilities.
+  - id: sdm-core:Application
+    description: Design unit organizing functionality and responsibilities to support capabilities.
+  - id: sdm-core:Module
+    description: Design unit encapsulating cohesive responsibilities within a logical boundary.
+  - id: sdm-core:Component
+    description: Design unit encapsulating cohesive responsibilities and providing or consuming capabilities.
+  - id: sdm-core:Interface
+    description: Interaction boundary defining capabilities provided or required.
+  - id: sdm-core:Behavior
+    description: Definition of software behavior under specified conditions.
+  - id: sdm-core:Action
+    description: Execution unit within a software behavior.
+  - id: sdm-core:State
+    description: Semantic state a modeled software object may occupy.
+  - id: sdm-core:Event
+    description: Definition of a semantically meaningful occurrence in a software system.
+  - id: sdm-core:Operation
+    description: Callable capability defined by an Interface.
+  - id: sdm-core:Interaction
+    description: Structured description of collaboration among software participants.
+  - id: sdm-core:Message
+    description: Definition of information exchanged between participants.
+  - id: sdm-core:Contract
+    description: Independently identifiable obligations and constraints governing a capability or interaction.
+  - id: sdm-core:Constraint
+    description: Condition a modeled element, relationship, behavior, or contract must satisfy.
+  - id: sdm-core:QualityAttribute
+    description: Desired quality characteristic of a system or design.
+  - id: sdm-core:ArchitectureDecision
+    description: Record of a design problem, decision, and rationale.
+relationshipTypes:
+  - id: sdm-core:Composition
+    description: Structural whole-part ownership within one Model.
+    sourceRole: whole
+    targetRole: part
+    sourceTypes: [sdm-core:SoftwareSystem, sdm-core:Application, sdm-core:Module, sdm-core:Component]
+    targetTypes: [sdm-core:SoftwareSystem, sdm-core:Application, sdm-core:Module, sdm-core:Component]
+    constraints:
+      sameModelEndpoints: true
+      acyclic: true
+      singleCompositeOwner: true
+      allowedTypePairs:
+        - whole: sdm-core:SoftwareSystem
+          part: sdm-core:SoftwareSystem
+        - whole: sdm-core:SoftwareSystem
+          part: sdm-core:Application
+        - whole: sdm-core:Application
+          part: sdm-core:Module
+        - whole: sdm-core:Application
+          part: sdm-core:Component
+        - whole: sdm-core:Module
+          part: sdm-core:Module
+        - whole: sdm-core:Module
+          part: sdm-core:Component
+        - whole: sdm-core:Component
+          part: sdm-core:Component
+  - id: sdm-core:Uses
+    description: Source uses a capability provided by Target.
+    sourceRole: consumer
+    targetRole: provider
+  - id: sdm-core:DependsOn
+    description: Source design or intended correct operation relies on Target.
+    sourceRole: dependent
+    targetRole: dependency
+  - id: sdm-core:Exposes
+    description: Source exposes Target as an interaction boundary.
+    sourceRole: exposer
+    targetRole: interface
+    targetTypes: [sdm-core:Interface]
+  - id: sdm-core:Requires
+    description: Source requires Target Interface.
+    sourceRole: consumer
+    targetRole: requiredInterface
+    targetTypes: [sdm-core:Interface]
+  - id: sdm-core:Realizes
+    description: Source provides a design realization of Target definition.
+    sourceRole: realization
+    targetRole: definition
+  - id: sdm-core:ParticipatesIn
+    description: Source participates in Target Interaction.
+    sourceRole: participant
+    targetRole: interaction
+    targetTypes: [sdm-core:Interaction]
+valueTypes:
+  - id: sdm-core:String
+    kind: primitive
+    base: string
+  - id: sdm-core:Boolean
+    kind: primitive
+    base: boolean
+  - id: sdm-core:Integer
+    kind: primitive
+    base: integer
+  - id: sdm-core:Decimal
+    kind: primitive
+    base: number
+  - id: sdm-core:Date
+    kind: primitive
+    base: date
+  - id: sdm-core:Time
+    kind: primitive
+    base: time
+  - id: sdm-core:DateTime
+    kind: primitive
+    base: date-time
+  - id: sdm-core:Duration
+    kind: primitive
+    base: duration
+  - id: sdm-core:URI
+    kind: primitive
+    base: uri

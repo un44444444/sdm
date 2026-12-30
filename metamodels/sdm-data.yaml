@@ -1,0 +1,11 @@
+id: sdm-data
+version: "0.1"
+kind: Extension
+status: working-draft
+description: Data architecture extension
+dependencies:
+  - id: sdm-core
+    version: "0.1"
+elementTypes: []
+relationshipTypes: []
+valueTypes: []
